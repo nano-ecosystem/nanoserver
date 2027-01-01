@@ -3,9 +3,9 @@ package game
 import (
 	"time"
 
-	"github.com/lonng/nano/scheduler"
-	"github.com/lonng/nanoserver/pkg/constant"
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nano/scheduler"
+	"github.com/nano-ecosystem/nanoserver/pkg/constant"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 )
 
 // 房间解散统计

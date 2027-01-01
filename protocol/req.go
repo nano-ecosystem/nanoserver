@@ -1,7 +1,7 @@
 package protocol
 
 import (
-	"github.com/lonng/nanoserver/pkg/constant"
+	"github.com/nano-ecosystem/nanoserver/pkg/constant"
 )
 
 type GetRankInfoRequest struct {

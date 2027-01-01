@@ -3,7 +3,7 @@ package mahjong
 import (
 	"fmt"
 
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 )
 
 const (

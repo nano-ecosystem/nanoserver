@@ -13,7 +13,7 @@ export GOPROXY=https://goproxy.io
 
 四川麻将玩法, 血战到底(三人模式/四人模式)服务器程序,  房卡模式, 支持俱乐部.
 
-基于[`Nano`](https://github.com/lonnng/nano)开发, 本程序主要用于演示如何使用`nano`进行游戏服务器程序开发, 演示客户端下载地址: 
+基于[`Nano`](https://github.com/nano-ecosystem/nano)开发, 本程序主要用于演示如何使用`nano`进行游戏服务器程序开发, 演示客户端下载地址: 
 
 - iOS: https://fir.im/tios
 - Android: https://fir.im/tand
@@ -62,24 +62,24 @@ export GOPROXY=https://goproxy.io
 6. 热更补丁下载(Web服务器模块)
 7. 保存游戏记录,  回放支持
 8. 房间整体流程(玩家开房/俱乐部开房/玩家邀请/解散房间)
-9. 支持WebSocket(https://github.com/lonnng/nanoserver/blob/2018aaf60b55e182f466c733dce14d95c7533e74/cmd/mahjong/game/game.go#L83)
+9. 支持WebSocket(https://github.com/nano-ecosystem/nanoserver/blob/2018aaf60b55e182f466c733dce14d95c7533e74/cmd/mahjong/game/game.go#L83)
 10. 断线重连(网络切换/强杀进程/手机异常关机)均可以恢复游戏状态.
 11. ... ...
 
 ## `Nano`文档
 
 - English
-    + [How to build your first nano application](https://github.com/lonnng/nano/blob/master/docs/get_started.md)
-    + [Route compression](https://github.com/lonnng/nano/blob/master/docs/route_compression.md)
-    + [Communication protocol](https://github.com/lonnng/nano/blob/master/docs/communication_protocol.md)
-    + [Design patterns](https://github.com/lonnng/nano/blob/master/docs/design_patterns.md)
-    + [API Reference(Server)](https://godoc.org/github.com/lonnng/nano)
+    + [How to build your first nano application](https://github.com/nano-ecosystem/nano/blob/master/docs/get_started.md)
+    + [Route compression](https://github.com/nano-ecosystem/nano/blob/master/docs/route_compression.md)
+    + [Communication protocol](https://github.com/nano-ecosystem/nano/blob/master/docs/communication_protocol.md)
+    + [Design patterns](https://github.com/nano-ecosystem/nano/blob/master/docs/design_patterns.md)
+    + [API Reference(Server)](https://godoc.org/github.com/nano-ecosystem/nano)
 
 - 简体中文
-    + [如何构建你的第一个nano应用](https://github.com/lonnng/nano/blob/master/docs/get_started_zh_CN.md)
-    + [路由压缩](https://github.com/lonnng/nano/blob/master/docs/route_compression_zh_CN.md)
-    + [通信协议](https://github.com/lonnng/nano/blob/master/docs/communication_protocol_zh_CN.md)
-    + [API参考(服务器)](https://godoc.org/github.com/lonnng/nano)
+    + [如何构建你的第一个nano应用](https://github.com/nano-ecosystem/nano/blob/master/docs/get_started_zh_CN.md)
+    + [路由压缩](https://github.com/nano-ecosystem/nano/blob/master/docs/route_compression_zh_CN.md)
+    + [通信协议](https://github.com/nano-ecosystem/nano/blob/master/docs/communication_protocol_zh_CN.md)
+    + [API参考(服务器)](https://godoc.org/github.com/nano-ecosystem/nano)
 
 ## 配置
 

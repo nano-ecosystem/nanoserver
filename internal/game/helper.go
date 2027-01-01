@@ -4,10 +4,10 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/lonng/nanoserver/pkg/errutil"
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nanoserver/pkg/errutil"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 
-	"github.com/lonng/nano/session"
+	"github.com/nano-ecosystem/nano/session"
 )
 
 const (

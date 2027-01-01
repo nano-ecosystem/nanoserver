@@ -4,8 +4,8 @@ import (
 	"encoding/base64"
 	"fmt"
 
-	"github.com/lonng/nano/pipeline"
-	"github.com/lonng/nano/session"
+	"github.com/nano-ecosystem/nano/pipeline"
+	"github.com/nano-ecosystem/nano/session"
 	"github.com/xxtea/xxtea-go/xxtea"
 )
 

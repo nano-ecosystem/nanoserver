@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/lonng/nanoserver/pkg/errutil"
+	"github.com/nano-ecosystem/nanoserver/pkg/errutil"
 )
 
 const (

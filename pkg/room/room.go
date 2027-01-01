@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/lonng/nanoserver/db"
+	"github.com/nano-ecosystem/nanoserver/db"
 )
 
 const (

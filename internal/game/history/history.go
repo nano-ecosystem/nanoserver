@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/lonng/nanoserver/db"
-	"github.com/lonng/nanoserver/db/model"
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nanoserver/db"
+	"github.com/nano-ecosystem/nanoserver/db/model"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 )
 
 type SnapShot struct {

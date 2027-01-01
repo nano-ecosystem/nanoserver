@@ -6,10 +6,10 @@ import (
 
 	"time"
 
-	"github.com/lonng/nanoserver/db"
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nanoserver/db"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 
-	"github.com/lonng/nanoserver/pkg/errutil"
+	"github.com/nano-ecosystem/nanoserver/pkg/errutil"
 )
 
 var dayInternal = 24 * 60 * 60

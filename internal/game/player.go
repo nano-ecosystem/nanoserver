@@ -3,12 +3,12 @@ package game
 import (
 	"fmt"
 
-	"github.com/lonng/nano/session"
-	"github.com/lonng/nanoserver/db"
-	"github.com/lonng/nanoserver/db/model"
-	"github.com/lonng/nanoserver/internal/game/mahjong"
-	"github.com/lonng/nanoserver/pkg/async"
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nano/session"
+	"github.com/nano-ecosystem/nanoserver/db"
+	"github.com/nano-ecosystem/nanoserver/db/model"
+	"github.com/nano-ecosystem/nanoserver/internal/game/mahjong"
+	"github.com/nano-ecosystem/nanoserver/pkg/async"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 	log "github.com/sirupsen/logrus"
 )
 
