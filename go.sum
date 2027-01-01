@@ -61,8 +61,8 @@ github.com/mattn/go-sqlite3 v1.14.55/go.mod h1:6JTjA44L93a0QCyJef5YvlPoKXntQPjzW
 github.com/mitchellh/mapstructure v1.0.0 h1:vVpGvMXJPqSDh2VYHF7gsfQj8Ncx+Xw5Y1KHeTRY+7I=
 github.com/mitchellh/mapstructure v1.0.0/go.mod h1:FVVH3fgwuzCH5S8UJGiWEs2h04kUh9fWfEaFds41c1Y=
 github.com/modocache/gover v0.0.0-20171022184752-b58185e213c5/go.mod h1:caMODM3PzxT8aQXRPkAt8xlV/e7d7w8GM5g0fa5F0D8=
-github.com/nano-ecosystem/nano v0.10.0 h1:sLMCLSUCIyWqFB5zPZ04rg9uhVFByBfXL5hRhPvFaN8=
-github.com/nano-ecosystem/nano v0.10.0/go.mod h1:rApC1fQt+LNgT7H3B3MNBPWdz7gAaRBe7tb5poAzVLE=
+github.com/nano-ecosystem/nano v0.10.1-0.20270101124823-96d0c0727e2b h1:fbCYDzzFly+EOXyQxNf8ZqN7JelI+8oHbWGk7nPNrXE=
+github.com/nano-ecosystem/nano v0.10.1-0.20270101124823-96d0c0727e2b/go.mod h1:rApC1fQt+LNgT7H3B3MNBPWdz7gAaRBe7tb5poAzVLE=
 github.com/pborman/uuid v1.2.0 h1:J7Q5mO4ysT1dv8hyrUGHb9+ooztCXu1D8MY8DZYsu3g=
 github.com/pborman/uuid v1.2.0/go.mod h1:X/NO0urCmaxf9VXbdlT7C2Yzkj2IKimNn4k+gtPdI/k=
 github.com/pelletier/go-toml v1.2.0 h1:T5zMGML61Wp+FlcbWjRDT7yAxhJNAiPPLOFECq181zc=
