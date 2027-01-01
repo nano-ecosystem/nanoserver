@@ -8,7 +8,7 @@ require (
 	github.com/go-xorm/xorm v0.7.0
 	github.com/gorilla/mux v1.6.2
 	github.com/lonng/nex v1.4.1
-	github.com/nano-ecosystem/nano v0.10.1-0.20270101124823-96d0c0727e2b
+	github.com/nano-ecosystem/nano v0.11.0
 	github.com/pborman/uuid v1.2.0
 	github.com/pkg/errors v0.8.0
 	github.com/sirupsen/logrus v1.6.0
@@ -24,7 +24,7 @@ require (
 require (
 	github.com/bwmarrin/snowflake v0.3.0 // indirect
 	github.com/chanxuehong/rand v0.0.0-20180830053958-4b3aff17f488 // indirect
-	github.com/cpuguy83/go-md2man/v2 v2.0.0 // indirect
+	github.com/cpuguy83/go-md2man/v2 v2.0.6 // indirect
 	github.com/denisenkom/go-mssqldb v0.12.3 // indirect
 	github.com/fsnotify/fsnotify v1.4.7 // indirect
 	github.com/go-xorm/builder v0.0.0-20180322150003-a9b7ffcca3f0 // indirect
@@ -42,7 +42,7 @@ require (
 	github.com/spf13/afero v1.1.2 // indirect
 	github.com/spf13/cast v1.2.0 // indirect
 	github.com/spf13/jwalterweatherman v1.0.0 // indirect
-	github.com/spf13/pflag v1.0.2 // indirect
+	github.com/spf13/pflag v1.0.9 // indirect
 	github.com/stretchr/testify v1.7.0 // indirect
 	github.com/ziutek/mymysql v1.5.4 // indirect
 	golang.org/x/sys v0.51.0 // indirect
