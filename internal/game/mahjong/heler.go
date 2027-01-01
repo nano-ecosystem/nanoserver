@@ -10,7 +10,7 @@ func NewStats(indexes ...Indexes) *Stats {
 	return ts
 }
 
-//是否是清一色
+// 是否是清一色
 func isQingYiSe(ms *Stats) bool {
 	var flag byte
 
@@ -32,7 +32,7 @@ func isQingYiSe(ms *Stats) bool {
 	return flag == 4 || flag == 2 || flag == 1
 }
 
-//7对, 返回是否是七对, 以及包含杠的个数
+// 7对, 返回是否是七对, 以及包含杠的个数
 func isQiDui(ms *Stats) bool {
 	pairCount := 0
 
@@ -55,7 +55,7 @@ func isQiDui(ms *Stats) bool {
 	return pairCount == 7
 }
 
-//大对子
+// 大对子
 func isDaDui(ms *Stats) bool {
 	counter := 0
 

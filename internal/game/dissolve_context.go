@@ -45,7 +45,7 @@ func (d *dissolveContext) start(restTime int32) {
 
 	//解散房间倒计时
 	d.restTime = restTime
-	d.timer = scheduler.NewTimer(time.Second, func() {
+	d.timer = scheduler.Every(time.Second, func() {
 		if d.desk.status() == constant.DeskStatusDestory {
 			d.desk.logger.Error("解散倒计时过程中已退出")
 			d.stop()

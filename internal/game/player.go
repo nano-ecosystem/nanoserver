@@ -139,7 +139,7 @@ func (p *Player) bindSession(s *session.Session) {
 }
 
 func (p *Player) removeSession() {
-	p.session.Remove(kCurPlayer)
+	p.session.Delete(kCurPlayer)
 	p.session = nil
 }
 
