@@ -1,8 +1,8 @@
 package db
 
 import (
-	"github.com/lonng/nanoserver/db/model"
-	"github.com/lonng/nanoserver/pkg/errutil"
+	"github.com/nano-ecosystem/nanoserver/db/model"
+	"github.com/nano-ecosystem/nanoserver/pkg/errutil"
 )
 
 func InsertDesk(h *model.Desk) error {

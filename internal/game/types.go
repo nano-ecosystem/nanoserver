@@ -3,7 +3,7 @@ package game
 import (
 	"fmt"
 
-	"github.com/lonng/nanoserver/internal/game/mahjong"
+	"github.com/nano-ecosystem/nanoserver/internal/game/mahjong"
 )
 
 type scoreChangeInfo struct {

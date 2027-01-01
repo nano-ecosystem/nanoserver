@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/lonng/nanoserver/db/model"
-	"github.com/lonng/nanoserver/pkg/errutil"
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nanoserver/db/model"
+	"github.com/nano-ecosystem/nanoserver/pkg/errutil"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 )
 
 //QueryUser get the user by id

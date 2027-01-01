@@ -13,10 +13,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lonng/nanoserver/db/model"
-	"github.com/lonng/nanoserver/pkg/algoutil"
-	"github.com/lonng/nanoserver/pkg/errutil"
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nanoserver/db/model"
+	"github.com/nano-ecosystem/nanoserver/pkg/algoutil"
+	"github.com/nano-ecosystem/nanoserver/pkg/errutil"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 	log "github.com/sirupsen/logrus"
 	"github.com/spf13/viper"
 )

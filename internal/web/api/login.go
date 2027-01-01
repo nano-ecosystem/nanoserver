@@ -7,12 +7,12 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/lonng/nanoserver/db"
-	"github.com/lonng/nanoserver/pkg/errutil"
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nanoserver/db"
+	"github.com/nano-ecosystem/nanoserver/pkg/errutil"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 
 	"github.com/gorilla/mux"
-	"github.com/lonng/nanoserver/db/model"
+	"github.com/nano-ecosystem/nanoserver/db/model"
 	"github.com/lonng/nex"
 	log "github.com/sirupsen/logrus"
 	"github.com/spf13/viper"

@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/lonng/nanoserver/internal/game"
-	"github.com/lonng/nanoserver/internal/web"
+	"github.com/nano-ecosystem/nanoserver/internal/game"
+	"github.com/nano-ecosystem/nanoserver/internal/web"
 
 	_ "github.com/go-sql-driver/mysql"
 	log "github.com/sirupsen/logrus"

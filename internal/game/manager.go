@@ -1,14 +1,14 @@
 package game
 
 import (
-	"github.com/lonng/nano/scheduler"
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nano/scheduler"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 
 	"time"
 
-	"github.com/lonng/nano"
-	"github.com/lonng/nano/component"
-	"github.com/lonng/nano/session"
+	"github.com/nano-ecosystem/nano"
+	"github.com/nano-ecosystem/nano/component"
+	"github.com/nano-ecosystem/nano/session"
 	log "github.com/sirupsen/logrus"
 )
 

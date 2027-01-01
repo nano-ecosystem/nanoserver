@@ -1,8 +1,8 @@
 package db
 
 import (
-	"github.com/lonng/nanoserver/db/model"
-	"github.com/lonng/nanoserver/protocol"
+	"github.com/nano-ecosystem/nanoserver/db/model"
+	"github.com/nano-ecosystem/nanoserver/protocol"
 	log "github.com/sirupsen/logrus"
 	"strconv"
 	"time"
