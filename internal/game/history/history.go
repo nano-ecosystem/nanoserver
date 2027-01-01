@@ -130,10 +130,10 @@ type Record struct {
 	TotalScore  int `json:"totalScore"`
 }
 
-//场统计
+// 场统计
 type MatchStats map[int64][]*Record
 
-//局统计
+// 局统计
 type RoundStats map[int64]*Record
 
 func (ps MatchStats) Push(rs RoundStats) error {

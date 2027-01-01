@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-//每种花色(条,筒)最多9种牌型,但牌是没有0点的共计 9+9
+// 每种花色(条,筒)最多9种牌型,但牌是没有0点的共计 9+9
 // 1-9: 条
 // 11-19: 筒
 // 21-29: 万
@@ -80,7 +80,7 @@ func RemoveId(m *Mahjong, tid int) {
 	*m = append((*m)[:i], (*m)[i+1:]...)
 }
 
-//根据id索引创建
+// 根据id索引创建
 func FromID(ids []int) Mahjong {
 	mj := make(Mahjong, len(ids))
 	for i, idx := range ids {

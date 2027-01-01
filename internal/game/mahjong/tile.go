@@ -47,8 +47,8 @@ func IndexFromID(id int) int {
 	return i
 }
 
-//id: 0~3 -> 1条  4~7 -> 2条 ...
-//0~35 =>条 36~71 =>筒
+// id: 0~3 -> 1条  4~7 -> 2条 ...
+// 0~35 =>条 36~71 =>筒
 func TileFromID(id int) *Tile {
 	if id < 0 {
 		panic("illegal tile id")

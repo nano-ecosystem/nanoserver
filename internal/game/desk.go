@@ -1485,7 +1485,7 @@ func (d *Desk) destroy() {
 	d.roundStats = nil
 
 	//删除桌子
-	scheduler.PushTask(func() {
+	scheduler.Post(func() {
 		defaultDeskManager.setDesk(d.roomNo, nil)
 	})
 }
@@ -1630,7 +1630,7 @@ func (d *Desk) scoreChangeForHu(winner *Player, losers []Loser, tileID int, huTy
 	d.group.Broadcast("onHuScoreChange", hsc)
 }
 
-//桌上的最后一张牌
+// 桌上的最后一张牌
 func (d *Desk) lastTile() *mahjong.Tile {
 	return d.allTiles[d.totalTileCount()-1]
 }

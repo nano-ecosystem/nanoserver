@@ -8,7 +8,7 @@ require (
 	github.com/go-xorm/xorm v0.7.0
 	github.com/gorilla/mux v1.6.2
 	github.com/lonng/nex v1.4.1
-	github.com/nano-ecosystem/nano v0.11.0
+	github.com/nano-ecosystem/nano v0.12.0
 	github.com/pborman/uuid v1.2.0
 	github.com/pkg/errors v0.8.0
 	github.com/sirupsen/logrus v1.6.0

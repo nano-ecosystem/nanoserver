@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"github.com/nano-ecosystem/nano"
+	"github.com/nano-ecosystem/nano/codec"
 	"github.com/nano-ecosystem/nano/component"
 	"github.com/nano-ecosystem/nano/pipeline"
-	"github.com/nano-ecosystem/nano/serialize/json"
 	log "github.com/sirupsen/logrus"
 	"github.com/spf13/viper"
 )
@@ -64,7 +64,7 @@ func Startup() {
 	logger.Info("game service starup")
 
 	// register game handler
-	comps := &component.Components{}
+	comps := component.NewRegistry()
 	comps.Register(defaultManager)
 	comps.Register(defaultDeskManager)
 	comps.Register(new(ClubManager))
@@ -80,7 +80,7 @@ func Startup() {
 		nano.WithPipeline(pip),
 		nano.WithHeartbeatInterval(time.Duration(heartbeat)*time.Second),
 		nano.WithLogger(log.WithField("component", "nano")),
-		nano.WithSerializer(json.NewSerializer()),
-		nano.WithComponents(comps),
+		nano.WithCodec(codec.JSON()),
+		nano.WithRegistry(comps),
 	)
 }

@@ -1,6 +1,7 @@
 package game
 
 import (
+	"context"
 	"github.com/nano-ecosystem/nano/scheduler"
 	"github.com/nano-ecosystem/nanoserver/protocol"
 
@@ -48,7 +49,7 @@ func (m *Manager) AfterInit() {
 	})
 
 	// 处理踢出玩家和重置玩家消息(来自http)
-	scheduler.NewTimer(time.Second, func() {
+	scheduler.Every(time.Second, func() {
 	ctrl:
 		for {
 			select {
@@ -86,7 +87,7 @@ func (m *Manager) AfterInit() {
 	})
 }
 
-func (m *Manager) Login(s *session.Session, req *protocol.LoginToGameServerRequest) error {
+func (m *Manager) Login(_ context.Context, s *session.Session, req *protocol.LoginToGameServerRequest) (*protocol.LoginToGameServerResponse, error) {
 	uid := req.Uid
 	s.Bind(uid)
 
@@ -126,7 +127,7 @@ func (m *Manager) Login(s *session.Session, req *protocol.LoginToGameServerReque
 		FangKa:   req.FangKa,
 	}
 
-	return s.Response(res)
+	return res, nil
 }
 
 func (m *Manager) player(uid int64) (*Player, bool) {
@@ -142,12 +143,12 @@ func (m *Manager) setPlayer(uid int64, p *Player) {
 	m.players[uid] = p
 }
 
-func (m *Manager) CheckOrder(s *session.Session, msg *protocol.CheckOrderReqeust) error {
+func (m *Manager) CheckOrder(_ context.Context, _ *session.Session, msg *protocol.CheckOrderReqeust) (*protocol.CheckOrderResponse, error) {
 	log.Infof("%+v", msg)
 
-	return s.Response(&protocol.CheckOrderResponse{
+	return &protocol.CheckOrderResponse{
 		FangKa: 20,
-	})
+	}, nil
 }
 
 func (m *Manager) sessionCount() int {

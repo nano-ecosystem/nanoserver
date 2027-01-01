@@ -1,6 +1,7 @@
 package game
 
 import (
+	"context"
 	"fmt"
 	"strings"
 	"time"
@@ -83,7 +84,7 @@ func (manager *DeskManager) AfterInit() {
 	})
 
 	// 每5分钟清空一次已摧毁的房间信息
-	scheduler.NewTimer(300*time.Second, func() {
+	scheduler.Every(300*time.Second, func() {
 		destroyDesk := map[room.Number]*Desk{}
 		deadline := time.Now().Add(-24 * time.Hour).Unix()
 		for no, d := range manager.desks {
@@ -158,7 +159,7 @@ func (manager *DeskManager) setDesk(number room.Number, desk *Desk) {
 }
 
 // 检查登录玩家关闭应用之前是否正在游戏
-func (manager *DeskManager) UnCompleteDesk(s *session.Session, _ []byte) error {
+func (manager *DeskManager) UnCompleteDesk(ctx context.Context, s *session.Session, _ []byte) error {
 	resp := &protocol.UnCompleteDeskResponse{}
 
 	p, err := playerWithSession(s)
@@ -168,7 +169,7 @@ func (manager *DeskManager) UnCompleteDesk(s *session.Session, _ []byte) error {
 
 	if p.desk == nil {
 		p.logger.Debug("DeskManager.UnCompleteDesk: 玩家不在房间内")
-		return s.Response(resp)
+		return s.Respond(ctx, resp)
 	}
 
 	d := p.desk
@@ -176,10 +177,10 @@ func (manager *DeskManager) UnCompleteDesk(s *session.Session, _ []byte) error {
 		delete(manager.desks, d.roomNo)
 		p.desk = nil
 		p.logger.Debug("DeskManager.UnCompleteDesk: 房间已销毁")
-		return s.Response(resp)
+		return s.Respond(ctx, resp)
 	}
 
-	return s.Response(&protocol.UnCompleteDeskResponse{
+	return s.Respond(ctx, &protocol.UnCompleteDeskResponse{
 		Exist: true,
 		TableInfo: protocol.TableInfo{
 			DeskNo:    string(d.roomNo),
@@ -195,7 +196,7 @@ func (manager *DeskManager) UnCompleteDesk(s *session.Session, _ []byte) error {
 }
 
 // 网络断开后, 重新连接网络
-func (manager *DeskManager) ReConnect(s *session.Session, req *protocol.ReConnect) error {
+func (manager *DeskManager) ReConnect(_ context.Context, s *session.Session, req *protocol.ReConnect) error {
 	uid := req.Uid
 
 	// 绑定UID
@@ -238,10 +239,10 @@ func (manager *DeskManager) ReConnect(s *session.Session, req *protocol.ReConnec
 }
 
 // 网络断开后, 如果ReConnect后发现当前正在房间中, 则重新进入, 桌号是之前的桌号
-func (manager *DeskManager) ReJoin(s *session.Session, data *protocol.ReJoinDeskRequest) error {
+func (manager *DeskManager) ReJoin(ctx context.Context, s *session.Session, data *protocol.ReJoinDeskRequest) error {
 	d, ok := manager.desk(room.Number(data.DeskNo))
 	if !ok || d.isDestroy() {
-		return s.Response(&protocol.ReJoinDeskResponse{
+		return s.Respond(ctx, &protocol.ReJoinDeskResponse{
 			Code:  -1,
 			Error: "房间已解散",
 		})
@@ -252,7 +253,7 @@ func (manager *DeskManager) ReJoin(s *session.Session, data *protocol.ReJoinDesk
 }
 
 // 应用退出后重新进入房间
-func (manager *DeskManager) ReEnter(s *session.Session, msg *protocol.ReEnterDeskRequest) error {
+func (manager *DeskManager) ReEnter(_ context.Context, s *session.Session, msg *protocol.ReEnterDeskRequest) error {
 	p, err := playerWithSession(s)
 	if err != nil {
 		logger.Errorf("玩家重新进入房间: UID=%d", s.UID())
@@ -274,7 +275,7 @@ func (manager *DeskManager) ReEnter(s *session.Session, msg *protocol.ReEnterDes
 	return d.onPlayerReJoin(s)
 }
 
-func (manager *DeskManager) Pause(s *session.Session, _ []byte) error {
+func (manager *DeskManager) Pause(_ context.Context, s *session.Session, _ []byte) error {
 	uid := s.UID()
 	p, err := playerWithSession(s)
 	if err != nil {
@@ -293,7 +294,7 @@ func (manager *DeskManager) Pause(s *session.Session, _ []byte) error {
 	return nil
 }
 
-func (manager *DeskManager) Resume(s *session.Session, _ []byte) error {
+func (manager *DeskManager) Resume(_ context.Context, s *session.Session, _ []byte) error {
 	uid := s.UID()
 	p, err := playerWithSession(s)
 	if err != nil {
@@ -330,7 +331,7 @@ func (manager *DeskManager) Resume(s *session.Session, _ []byte) error {
 }
 
 // 理牌结束
-func (manager *DeskManager) QiPaiFinished(s *session.Session, msg []byte) error {
+func (manager *DeskManager) QiPaiFinished(_ context.Context, s *session.Session, msg []byte) error {
 	p, err := playerWithSession(s)
 	if err != nil {
 		return err
@@ -346,7 +347,7 @@ func (manager *DeskManager) QiPaiFinished(s *session.Session, msg []byte) error 
 }
 
 // 定缺
-func (manager *DeskManager) DingQue(s *session.Session, msg *protocol.DingQue) error {
+func (manager *DeskManager) DingQue(_ context.Context, s *session.Session, msg *protocol.DingQue) error {
 	p, err := playerWithSession(s)
 	if err != nil {
 		return err
@@ -373,7 +374,7 @@ func (manager *DeskManager) DingQue(s *session.Session, msg *protocol.DingQue) e
 
 // Exit 处理玩家退出, 客户端会在房间人没有满的情况下发送DeskManager.Exit消息, 如果人满, 或游戏
 // 开始, 客户端则发送DeskManager.Dissolve申请解散
-func (manager *DeskManager) Exit(s *session.Session, msg *protocol.ExitRequest) error {
+func (manager *DeskManager) Exit(_ context.Context, s *session.Session, msg *protocol.ExitRequest) error {
 	uid := s.UID()
 	p, err := playerWithSession(s)
 	if err != nil {
@@ -429,7 +430,7 @@ func (manager *DeskManager) Exit(s *session.Session, msg *protocol.ExitRequest) 
 	return nil
 }
 
-func (manager *DeskManager) OpChoose(s *session.Session, msg *protocol.OpChooseRequest) error {
+func (manager *DeskManager) OpChoose(_ context.Context, s *session.Session, msg *protocol.OpChooseRequest) error {
 	p, err := playerWithSession(s)
 	if err != nil {
 		return err
@@ -443,7 +444,7 @@ func (manager *DeskManager) OpChoose(s *session.Session, msg *protocol.OpChooseR
 	return nil
 }
 
-func (manager *DeskManager) Ready(s *session.Session, _ []byte) error {
+func (manager *DeskManager) Ready(_ context.Context, s *session.Session, _ []byte) error {
 	p, err := playerWithSession(s)
 	if err != nil {
 		return err
@@ -458,7 +459,7 @@ func (manager *DeskManager) Ready(s *session.Session, _ []byte) error {
 	return err
 }
 
-func (manager *DeskManager) ClientInitCompleted(s *session.Session, msg *protocol.ClientInitCompletedRequest) error {
+func (manager *DeskManager) ClientInitCompleted(_ context.Context, s *session.Session, msg *protocol.ClientInitCompletedRequest) error {
 	logger.Debug(msg)
 	uid := s.UID()
 	p, err := playerWithSession(s)
@@ -487,18 +488,18 @@ func (manager *DeskManager) ClientInitCompleted(s *session.Session, msg *protoco
 	return err
 }
 
-//创建一张桌子
-func (manager *DeskManager) CreateDesk(s *session.Session, data *protocol.CreateDeskRequest) error {
+// 创建一张桌子
+func (manager *DeskManager) CreateDesk(ctx context.Context, s *session.Session, data *protocol.CreateDeskRequest) error {
 	p, err := playerWithSession(s)
 	if err != nil {
 		return err
 	}
 
 	if p.desk != nil {
-		return s.Response(reentryDesk)
+		return s.Respond(ctx, reentryDesk)
 	}
 	if forceUpdate && data.Version != version {
-		return s.Response(createVersionExpire)
+		return s.Respond(ctx, createVersionExpire)
 	}
 
 	logger.Infof("牌桌选项: %#v", data.DeskOpts)
@@ -519,12 +520,12 @@ func (manager *DeskManager) CreateDesk(s *session.Session, data *protocol.Create
 	if data.ClubId < 0 {
 		count := requireCardCount(data.DeskOpts.MaxRound)
 		if p.coin < int64(count) {
-			return s.Response(deskCardNotEnough)
+			return s.Respond(ctx, deskCardNotEnough)
 		}
 
 	} else {
 		if db.IsBalanceEnough(data.ClubId) == false {
-			return s.Response(clubCardNotEnough)
+			return s.Respond(ctx, clubCardNotEnough)
 		}
 	}
 
@@ -553,30 +554,30 @@ func (manager *DeskManager) CreateDesk(s *session.Session, data *protocol.Create
 		},
 	}
 	d.logger.Infof("当前已有牌桌数: %d", len(manager.desks))
-	return s.Response(resp)
+	return s.Respond(ctx, resp)
 }
 
-//新join在session的context中尚未有desk的cache
-func (manager *DeskManager) Join(s *session.Session, data *protocol.JoinDeskRequest) error {
+// 新join在session的context中尚未有desk的cache
+func (manager *DeskManager) Join(ctx context.Context, s *session.Session, data *protocol.JoinDeskRequest) error {
 	if forceUpdate && data.Version != version {
-		return s.Response(joinVersionExpire)
+		return s.Respond(ctx, joinVersionExpire)
 	}
 
 	dn := room.Number(data.DeskNo)
 	d, ok := manager.desk(dn)
 	if !ok {
-		return s.Response(deskNotFoundResponse)
+		return s.Respond(ctx, deskNotFoundResponse)
 	}
 
 	if len(d.players) >= d.totalPlayerCount() {
-		return s.Response(deskPlayerNumEnough)
+		return s.Respond(ctx, deskPlayerNumEnough)
 	}
 
 	// 如果是俱乐部房间，则判断玩家是否是俱乐部玩家
 	// 否则直接加入房间
 	if d.clubId > 0 {
 		if db.IsClubMember(d.clubId, s.UID()) == false {
-			return s.Response(&protocol.JoinDeskResponse{
+			return s.Respond(ctx, &protocol.JoinDeskResponse{
 				Code:  errorCode,
 				Error: fmt.Sprintf("当前房间是俱乐部[%d]专属房间，俱乐部成员才可加入", d.clubId),
 			})
@@ -587,7 +588,7 @@ func (manager *DeskManager) Join(s *session.Session, data *protocol.JoinDeskRequ
 		d.logger.Errorf("玩家加入房间失败，UID=%d, Error=%s", s.UID(), err.Error())
 	}
 
-	return s.Response(&protocol.JoinDeskResponse{
+	return s.Respond(ctx, &protocol.JoinDeskResponse{
 		TableInfo: protocol.TableInfo{
 			DeskNo:    d.roomNo.String(),
 			CreatedAt: d.createdAt,
@@ -602,7 +603,7 @@ func (manager *DeskManager) Join(s *session.Session, data *protocol.JoinDeskRequ
 }
 
 // 有玩家请求解散房间
-func (manager *DeskManager) Dissolve(s *session.Session, msg []byte) error {
+func (manager *DeskManager) Dissolve(_ context.Context, s *session.Session, msg []byte) error {
 	p, err := playerWithSession(s)
 	if err != nil {
 		return err
@@ -620,7 +621,7 @@ func (manager *DeskManager) Dissolve(s *session.Session, msg []byte) error {
 }
 
 // 玩家同意或拒绝解散房间请求
-func (manager *DeskManager) DissolveStatus(s *session.Session, data *protocol.DissolveStatusRequest) error {
+func (manager *DeskManager) DissolveStatus(_ context.Context, s *session.Session, data *protocol.DissolveStatusRequest) error {
 	logger.Debugf("DeskManager.DissolveStatus: %+v", data)
 	p, err := playerWithSession(s)
 	if err != nil {
@@ -672,7 +673,7 @@ func (manager *DeskManager) DissolveStatus(s *session.Session, data *protocol.Di
 }
 
 // 玩家语音消息
-func (manager *DeskManager) VoiceMessage(s *session.Session, msg []byte) error {
+func (manager *DeskManager) VoiceMessage(_ context.Context, s *session.Session, msg []byte) error {
 	p, err := playerWithSession(s)
 	if err != nil {
 		return err
@@ -687,7 +688,7 @@ func (manager *DeskManager) VoiceMessage(s *session.Session, msg []byte) error {
 }
 
 // 玩家录制完语音
-func (manager *DeskManager) RecordingVoice(s *session.Session, msg *protocol.RecordingVoice) error {
+func (manager *DeskManager) RecordingVoice(_ context.Context, s *session.Session, msg *protocol.RecordingVoice) error {
 	p, err := playerWithSession(s)
 	if err != nil {
 		return err
