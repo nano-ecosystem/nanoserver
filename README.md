@@ -1,7 +1,7 @@
 # nanoserver(客户端仅用于调试)
 
 ### 运行
-Golang版本：go1.11
+Golang版本：go 1.26+
 ```
 export GOPROXY=https://goproxy.io
 ```
@@ -68,18 +68,24 @@ export GOPROXY=https://goproxy.io
 
 ## `Nano`文档
 
+在线文档网站：**[nanogg.dev](https://nanogg.dev)**
+
 - English
-    + [How to build your first nano application](https://github.com/nano-ecosystem/nano/blob/master/docs/get_started.md)
-    + [Route compression](https://github.com/nano-ecosystem/nano/blob/master/docs/route_compression.md)
-    + [Communication protocol](https://github.com/nano-ecosystem/nano/blob/master/docs/communication_protocol.md)
-    + [Design patterns](https://github.com/nano-ecosystem/nano/blob/master/docs/design_patterns.md)
-    + [API Reference(Server)](https://godoc.org/github.com/nano-ecosystem/nano)
+    + [Getting Started](https://github.com/nano-ecosystem/nano/blob/main/docs/get_started.md)
+    + [Nano CLI](https://github.com/nano-ecosystem/nano/blob/main/docs/cli.md)
+    + [Distributed Clustering (Unified / Seed / Edge / Domain)](https://github.com/nano-ecosystem/nano/blob/main/docs/clustering.md)
+    + [Route compression](https://github.com/nano-ecosystem/nano/blob/main/docs/route_compression.md)
+    + [Communication protocol](https://github.com/nano-ecosystem/nano/blob/main/docs/communication_protocol.md)
+    + [Design patterns](https://github.com/nano-ecosystem/nano/blob/main/docs/design_patterns.md)
+    + [API Reference(Server)](https://pkg.go.dev/github.com/nano-ecosystem/nano)
 
 - 简体中文
-    + [如何构建你的第一个nano应用](https://github.com/nano-ecosystem/nano/blob/master/docs/get_started_zh_CN.md)
-    + [路由压缩](https://github.com/nano-ecosystem/nano/blob/master/docs/route_compression_zh_CN.md)
-    + [通信协议](https://github.com/nano-ecosystem/nano/blob/master/docs/communication_protocol_zh_CN.md)
-    + [API参考(服务器)](https://godoc.org/github.com/nano-ecosystem/nano)
+    + [快速上手](https://github.com/nano-ecosystem/nano/blob/main/docs/zh-CN/get_started.md)
+    + [Nano CLI](https://github.com/nano-ecosystem/nano/blob/main/docs/zh-CN/cli.md)
+    + [分布式集群（Unified / Seed / Edge / Domain）](https://github.com/nano-ecosystem/nano/blob/main/docs/zh-CN/clustering.md)
+    + [路由压缩](https://github.com/nano-ecosystem/nano/blob/main/docs/zh-CN/route_compression.md)
+    + [通信协议](https://github.com/nano-ecosystem/nano/blob/main/docs/zh-CN/communication_protocol.md)
+    + [API参考(服务器)](https://pkg.go.dev/github.com/nano-ecosystem/nano)
 
 ## 配置
 
@@ -91,7 +97,7 @@ export GOPROXY=https://goproxy.io
 ## 源码编译
 
 ```bash
-git clone git@github.com:lonng/nanoserver.git
+git clone git@github.com:nano-ecosystem/nanoserver.git
 go run main.go
 ```
 
