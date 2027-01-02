@@ -76,7 +76,7 @@ func (p *Player) syncCoinFromDB() {
 
 		p.coin = u.Coin
 		if s := p.session; s != nil {
-			s.Push("onCoinChange", &protocol.CoinChangeInformation{p.coin})
+			s.Push("onCoinChange", &protocol.CoinChangeInformation{Coin: p.coin})
 		}
 	})
 }
@@ -107,7 +107,7 @@ func (p *Player) loseCoin(count int64, consume *model.CardConsume) {
 		}
 
 		if s := p.session; s != nil {
-			s.Push("onCoinChange", &protocol.CoinChangeInformation{p.coin})
+			s.Push("onCoinChange", &protocol.CoinChangeInformation{Coin: p.coin})
 		}
 	})
 }
@@ -223,9 +223,6 @@ func (p *Player) hu(tileID int, hasHint bool) int {
 	case <-p.desk.die:
 		return deskDissolved
 	}
-
-	p.logger.Debugf("玩家胡牌: 麻将=%d", tileID)
-	return protocol.OptypeHu
 }
 
 // 让玩家选择碰杠
@@ -597,8 +594,6 @@ func (p *Player) doCheckHandTiles(isNewRound bool) (int, int) {
 	case <-p.desk.die:
 		return protocol.OptypePass, deskDissolved
 	}
-
-	return protocol.OptypePass, p.ctx.NewDrawingID
 }
 
 // 计算番数

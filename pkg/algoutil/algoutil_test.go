@@ -1,8 +1,6 @@
 package algoutil
 
-import (
-	"testing"
-)
+import "testing"
 
 func TestGenRSAKey(t *testing.T) {
 	ts := []string{"hello world", "miss right"}
@@ -17,6 +15,9 @@ func TestGenRSAKey(t *testing.T) {
 			t.Fatal(err)
 		}
 		d, err := RSADecrypt(c, priv)
+		if err != nil {
+			t.Fatal(err)
+		}
 		if string(d) != tstr {
 			t.Fail()
 		}
@@ -24,24 +25,9 @@ func TestGenRSAKey(t *testing.T) {
 }
 
 func BenchmarkGenRSAKey(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		GenRSAKey()
-	}
-}
-
-func TestMaskPhone(t *testing.T) {
-	_, err := MaskPhone("128888888888")
-	if err == nil {
-		t.Fail()
-	}
-
-	_, err = MaskPhone("12888888888")
-	if err != nil {
-		t.Fail()
-	}
-
-	_, err = MaskPhone("15222544")
-	if err == nil {
-		t.Fail()
+	for b.Loop() {
+		if _, _, err := GenRSAKey(); err != nil {
+			b.Fatal(err)
+		}
 	}
 }

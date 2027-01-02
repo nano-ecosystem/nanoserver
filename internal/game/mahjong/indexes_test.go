@@ -1,15 +1,17 @@
 package mahjong
 
 import (
-	"fmt"
 	"reflect"
+	"slices"
 	"testing"
 )
 
 func TestIndexes_Sort(t *testing.T) {
 	var indexes = Indexes{2, 3, 87, 5, 2, 2, 2, 1, 74, 29, 39, 56, 23, 91}
-	Sort()
-	fmt.Printf("%+v", indexes)
+	indexes.Sort()
+	if !slices.IsSorted(indexes) {
+		t.Fatal("indexes not sorted")
+	}
 }
 
 func BenchmarkIndexes_Sort(b *testing.B) {
@@ -17,18 +19,18 @@ func BenchmarkIndexes_Sort(b *testing.B) {
 	b.ResetTimer()
 	b.ReportAllocs()
 	for i := 0; i < b.N; i++ {
-		Sort()
+		indexes.Sort()
 	}
 }
 
 func TestIndexes_MakeUsed(t *testing.T) {
 	var indexes = Indexes{2, 3, 87, 5, 2, 2, 2, 1, 74, 29, 39, 56, 23, 91}
-	Mark(5, 6, 7)
-	if u := UnmarkedCount(); u != len(indexes)-3 {
+	indexes.Mark(5, 6, 7)
+	if u := indexes.UnmarkedCount(); u != len(indexes)-3 {
 		t.Fatalf("unused: %v", u)
 	}
-	Reset()
-	if u := UnmarkedCount(); u != len(indexes) {
+	indexes.Reset()
+	if u := indexes.UnmarkedCount(); u != len(indexes) {
 		t.Fatalf("unused: %v", u)
 	}
 	if !reflect.DeepEqual(indexes, Indexes{2, 3, 87, 5, 2, 2, 2, 1, 74, 29, 39, 56, 23, 91}) {
@@ -41,37 +43,27 @@ func BenchmarkIndexes_UnusedCount(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		UnmarkedCount()
+		indexes.UnmarkedCount()
 	}
 }
 
 func TestIndexes_Unused(t *testing.T) {
-	var indexes = Indexes{2, 3, 87, 5, 2, 2, 2, 1, 74, 29, 39, 56, 23, 91}
-	var ret, count = UnmarkedSequence()
-	if count != 3 {
-		t.Fatalf("unexpect count: %d", count)
+	indexes := Indexes{2, 3, 3, 4, 5}
+	check := func(want [3]IndexInfo, n int) {
+		t.Helper()
+		got, count := indexes.UnmarkedSequence()
+		if got != want || count != n {
+			t.Fatalf("sequence = %v, %d; want %v, %d", got, count, want, n)
+		}
 	}
-	if !reflect.DeepEqual(ret, [3]byte{2, 3, 87}) {
-		t.Fatalf("expece equal: %+v", ret)
-	}
-
-	Mark(1, 2)
-	ret, count = UnmarkedSequence()
-	if count != 3 {
-		t.Fatalf("unexpect count: %d", count)
-	}
-	if !reflect.DeepEqual(ret, [3]byte{2, 5, 2}) {
-		t.Fatalf("expece equal: %+v", ret)
-	}
-
-	Reset()
-	ret, count = UnmarkedSequence()
-	if count != 3 {
-		t.Fatalf("unexpect count: %d", count)
-	}
-	if !reflect.DeepEqual(ret, [3]byte{2, 3, 87}) {
-		t.Fatalf("expece equal: %+v", ret)
-	}
+	first := [3]IndexInfo{{2, 0}, {3, 1}, {4, 3}}
+	check(first, 3)
+	indexes.Mark(1)
+	check([3]IndexInfo{{2, 0}, {3, 2}, {4, 3}}, 3)
+	indexes.Mark(2)
+	check([3]IndexInfo{{2, 0}}, 1)
+	indexes.Reset()
+	check(first, 3)
 }
 
 func BenchmarkIndexes_Unused(b *testing.B) {
@@ -80,11 +72,11 @@ func BenchmarkIndexes_Unused(b *testing.B) {
 		if i%2 == 0 {
 			continue
 		}
-		Mark(i)
+		indexes.Mark(i)
 	}
 	b.ResetTimer()
 	b.ReportAllocs()
 	for i := 0; i < b.N; i++ {
-		UnmarkedSequence()
+		indexes.UnmarkedSequence()
 	}
 }

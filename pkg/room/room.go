@@ -26,7 +26,7 @@ func init() {
 	rand.Seed(time.Now().Unix())
 }
 
-func (rn *numberManager) next() Number {
+func (rn *numberManager) next(exists func(string) bool) Number {
 	no := make([]byte, roomNoLen)
 	rn.lock.Lock()
 	defer rn.lock.Unlock()
@@ -37,7 +37,7 @@ func (rn *numberManager) next() Number {
 		}
 		temp := Number(no)
 		dn := string(no)
-		if !db.DeskNumberExists(dn) {
+		if !exists(dn) {
 			return temp
 		}
 
@@ -49,7 +49,7 @@ func (rn *numberManager) remove(no Number) {
 }
 
 func Next() Number {
-	return rn.next()
+	return rn.next(db.DeskNumberExists)
 }
 
 func (n Number) String() string {
