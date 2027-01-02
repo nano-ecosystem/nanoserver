@@ -1,4 +1,4 @@
-//Package algoutil contain some scaffold algo
+// Package algoutil contain some scaffold algo
 package algoutil
 
 import (
@@ -31,13 +31,13 @@ import (
 	"github.com/nano-ecosystem/nanoserver/pkg/crypto"
 )
 
-//MD5String md5 digest in string
+// MD5String md5 digest in string
 func MD5String(plain string) string {
 	cipher := MD5([]byte(plain))
 	return hex.EncodeToString(cipher)
 }
 
-//MD5 md5 digest
+// MD5 md5 digest
 func MD5(plain []byte) []byte {
 	md5Ctx := md5.New()
 	md5Ctx.Write(plain)
@@ -45,7 +45,7 @@ func MD5(plain []byte) []byte {
 	return cipher[:]
 }
 
-//CallSite the caller's file & line
+// CallSite the caller's file & line
 func CallSite() interface{} {
 	_, file, line, ok := runtime.Caller(3)
 	if !ok {
@@ -55,10 +55,10 @@ func CallSite() interface{} {
 	return string(file + ":" + strconv.FormatInt(int64(line), 10))
 }
 
-//GenRSAKey gen a rsa key pair, the bit size is 512
+// GenRSAKey generates a 2048-bit RSA key pair.
 func GenRSAKey() (privateKey, publicKey string, err error) {
 	//public gen the private key
-	privKey, err := rsa.GenerateKey(rand.Reader, 512)
+	privKey, err := rsa.GenerateKey(rand.Reader, 2048)
 	if err != nil {
 		return "", "", err
 	}
@@ -208,7 +208,7 @@ func OptionControl(h http.Handler) http.Handler {
 	})
 }
 
-//HTTPGet http's get method
+// HTTPGet http's get method
 func HTTPGet(url string) (string, error) {
 	var body []byte
 	rspn, err := http.Get(url)
@@ -382,7 +382,7 @@ func RunCmd(cmdName string, workingDir string, args ...string) (string, error) {
 	return buf.String(), nil
 }
 
-//TimeRange adjust the time range.
+// TimeRange adjust the time range.
 func TimeRange(start, end int64) (int64, int64) {
 	if start < 0 {
 		start = 0

@@ -7,10 +7,10 @@ import (
 func TestNew(t *testing.T) {
 	for i := 0; i < 72; i++ {
 		mj := TileFromID(i)
-		if Suit > 1 {
+		if mj.Suit != i/36 {
 			t.Fail()
 		}
-		if Rank > 9 {
+		if mj.Rank != i/4%9+1 {
 			t.Fail()
 		}
 	}

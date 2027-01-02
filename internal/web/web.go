@@ -8,12 +8,12 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/lonng/nex"
 	"github.com/nano-ecosystem/nanoserver/db"
 	"github.com/nano-ecosystem/nanoserver/internal/web/api"
 	"github.com/nano-ecosystem/nanoserver/pkg/algoutil"
 	"github.com/nano-ecosystem/nanoserver/pkg/whitelist"
 	"github.com/nano-ecosystem/nanoserver/protocol"
-	"github.com/lonng/nex"
 	log "github.com/sirupsen/logrus"
 	"github.com/spf13/viper"
 )
@@ -122,7 +122,7 @@ func Startup() {
 		}
 	}()
 
-	sg := make(chan os.Signal)
+	sg := make(chan os.Signal, 1)
 	signal.Notify(sg, syscall.SIGINT, syscall.SIGQUIT, syscall.SIGKILL)
 	// stop server
 	select {

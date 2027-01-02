@@ -30,3 +30,16 @@ func TestValidateName(t *testing.T) {
 		}
 	}
 }
+
+// ValidatePhone owns the length checks previously tested through MaskPhone.
+func TestValidatePhone(t *testing.T) {
+	for input, want := range map[string]bool{
+		"128888888888": false,
+		"12888888888":  true,
+		"15222544":     false,
+	} {
+		if got := ValidatePhone(input); got != want {
+			t.Errorf("ValidatePhone(%q) = %t, want %t", input, got, want)
+		}
+	}
+}

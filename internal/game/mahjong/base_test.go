@@ -6,11 +6,10 @@ import (
 	"github.com/nano-ecosystem/nanoserver/protocol"
 )
 
-func _TestBase_CanWinBySelfDrawing(t *testing.T) {
-	t.SkipNow()
+func TestBase_CanWinBySelfDrawing(t *testing.T) {
 	tables := []int{4, 6, 15, 15, 7, 4, 7, 6, 17, 17, 18, 18, 16, 16}
 
-	if CanZimo(tables) != true {
+	if !CheckWin(tables) {
 		t.FailNow()
 	}
 }
